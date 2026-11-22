@@ -218,3 +218,52 @@ No login is required. The app shows ads with Google AdMob (interstitial, rewarde
 
 - ドラマ「スクール☆ウォーズ」の名前は掲載文・キーワードに入れていません。他社の作品名や商標をメタデータに使うと、App Store 審査ガイドライン 2.3.7（メタデータ）や 5.2（知的財産）で却下されるおそれがあるためです。
 - ドラマ名はゲーム画面の下の一文にだけ入っていて、スマホ・タブレット（タッチ操作）では表示されないので、審査用の録画やスクリーンショットにも映りません。
+
+---
+
+## Guideline 4.3（Spam / デザインスパム）と言われたときの返信メモ
+
+同じ開発者アカウントから、同じ作り方（Web の技術＋Capacitor）のゲームを続けて出すと、「テンプレートの使い回し」「似たアプリの量産」と見なされて 4.3 でリジェクトされることがあります。
+返信では「ほかのアプリと何が違うのか」「このアプリだけの遊び」を具体的に書き、プレイ動画（実機の画面録画）を添付します。
+App Review への返信（Resolution Center）に下の英文を貼り、同じ文をバージョンのページの「App Review に関する情報」→「メモ」にも入れておきます。
+
+- 開発者のほかのアプリの名前は、実際に出しているものに合わせて書き換える（出していないものは消す）
+- 4.3 は「似たアプリが多すぎる」という指摘なので、「機能を足した」ではなく「最初から別のゲームとして作った」ことを伝える
+- 再提出で言われ続ける場合は、App Review Board への異議申し立て（Appeal）か、電話での相談（App Review の「Request a call」）も使える
+
+```
+Hello App Review Team,
+
+Thank you for your review. We would like to explain why Hallway Rampage is a unique, original game and not a copy of another app or a template-based app.
+
+1. Original concept and gameplay
+Hallway Rampage is a side-scrolling arcade game in which the player rides a gang bike down the hallways of a 1980s Japanese high school. The core loop is unique to this app:
+- Lane-based riding: the player moves between the far wall and the near wall of the hallway with the up/down buttons and controls speed with the DASH button.
+- Automatic sword swings: when the bike rides along a wall, the rider's wooden sword swings by itself and smashes the windows (and, in the first stage, the shoe lockers). Smashing windows in a row builds a combo of up to 3x points.
+- A musical horn: honking makes the students in front of the bike scream and run away, and every student cleared from the hallway gives bonus points. Hitting a student ends the run, so the horn is a core strategic tool.
+- Teachers slow the bike down; the PE teacher chases the player even after being passed.
+
+2. Structured content
+- 5 stages (1F entrance, 2F special classrooms, 3F hallway, walkway to the gym, rooftop), each with its own layout, teachers and scoring rules.
+- 3 laps that change the rules: on lap 2 a rival gang charges at the player and the floors are waxed and slippery; on lap 3 there are lunch-break crowds, blackouts and a boss teacher who blocks every goal.
+- A result screen with time bonus, combo and ranking titles, and sharing through the iOS share sheet.
+
+3. Not a duplicate of our other apps
+Our other apps are completely different games with different genres, rules, graphics and sounds (for example, JET STRIKE is a flight shooting game). Hallway Rampage does not share its game design, levels or artwork with them. All graphics are original drawings made for this game, and all sound effects are generated in the app.
+
+4. Native app experience
+The app runs fully offline (ads and sharing need a connection), is locked to landscape for touch play with large on-screen buttons, supports Japanese and English, uses the native share sheet, and shows ads through Google AdMob after the App Tracking Transparency prompt. No login is required.
+
+We have attached a screen recording of the app running on a physical iPhone, from launch through gameplay, a stage clear, a game over and the result screen.
+
+If anything is still unclear, we would be happy to provide more information.
+
+Best regards,
+TECH GYM
+```
+
+日本語の要点（返信の中身の確認用）：
+1. オリジナルの遊び：廊下の奥と手前を行き来するレーン移動、壁ぎわで木刀が自動で窓ガラスを割る、コンボ最大3倍、パラリラで生徒が逃げてボーナス、生徒に当たるとアウト、先生は減速・体育教師は追ってくる
+2. 5つの面×3周で、周ごとにルールが変わる（2周目：他校の暴走族・ワックスの床、3周目：昼休みの人混み・停電・ゴール前のボス教師）
+3. 開発者のほかのアプリとは、ジャンル・ルール・絵・音がまったく違う。絵はこのゲームのために描いたもの、効果音はアプリの中で作っている
+4. オフラインで遊べる、横画面とタッチ用の大きなボタン、日英対応、iOS の共有シート、ATT のあとに AdMob の広告、ログイン不要
