@@ -24,7 +24,7 @@ const Ads = (() => {
       },
       // iOS 用の広告ユニットを AdMob で作ったら、ここに入れる
       production: {
-        interstitial: 'ca-app-pub-6411535997477460/2081284068',
+        interstitial: 'ca-app-pub-6411535997477460/5878309257',
         rewarded: 'ca-app-pub-6411535997477460/1635269341',
         banner: 'ca-app-pub-6411535997477460/7191390925',
       },
