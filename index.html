@@ -29,9 +29,9 @@
             <button id="howtoBtn" class="ghost" type="button" data-i18n="title.howto">遊び方</button>
           </div>
           <p class="best" id="bestLine" hidden></p>
-          <p class="lang-sel" role="group" aria-label="Language">
-            <button type="button" class="lang-btn" data-lang="ja" aria-pressed="true">日本語</button>
-            <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+          <p class="lang-sel">
+            <span class="lang-globe" aria-hidden="true">🌐</span>
+            <select id="langSel" class="lang-select" data-lang-select aria-label="Language"></select>
           </p>
           <!-- web-only -->
           <p class="store-links">
@@ -205,6 +205,7 @@
   <!-- /web-only -->
 </div>
 
+<script src="js/i18n-more.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/build-info.js"></script>
 <script src="js/ads-config.js"></script>

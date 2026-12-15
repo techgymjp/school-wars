@@ -173,6 +173,8 @@ button.big:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; 
 .stats dd { margin: 0; font-family: var(--f-dot); text-align: right; }
 .stats .total { border-top: 1px solid var(--line); padding-top: 6px; margin-top: 4px; color: var(--gold); font-size: 20px; }
 
+/* アラビア語（右から左）でも、操作ボタンの配置はほかの言語と同じにする */
+[dir="rtl"] #touch { direction: ltr; }
 #touch {
   width: 100%;
   max-width: 1200px;
@@ -324,22 +326,25 @@ button.big:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; 
 }
 
 /* 言語の切り替え */
-.lang-sel { display: flex; gap: 6px; margin: 12px 0 0; }
-.lang-btn {
+.lang-sel { display: flex; align-items: center; gap: 6px; margin: 12px 0 0; }
+.lang-globe { font-size: 14px; color: var(--muted); }
+.lang-select {
   font-family: var(--f-body);
   font-size: 13px;
-  padding: 4px 12px;
-  border: 1px solid var(--line);
+  padding: 4px 28px 4px 12px;
+  border: 1px solid var(--red);
   border-radius: 999px;
-  color: var(--muted);
-  background: transparent;
+  color: var(--paper);
+  background: rgba(224,51,61,.25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23f1eadb'/%3E%3C/svg%3E") no-repeat right 11px center;
+  -webkit-appearance: none; appearance: none;
   cursor: pointer;
 }
-.lang-btn[aria-pressed="true"] { color: var(--paper); border-color: var(--red); background: rgba(224,51,61,.25); }
-.lang-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+[dir="rtl"] .lang-select { padding: 4px 12px 4px 28px; background-position: left 11px center; }
+.lang-select option { color: #111; background: #fff; }
+.lang-select:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (orientation: landscape) and (max-height: 520px) {
   .coarse .lang-sel { margin-top: 8px; }
-  .coarse .lang-btn { font-size: 12px; padding: 3px 10px; }
+  .coarse .lang-select { font-size: 12px; padding-top: 3px; padding-bottom: 3px; }
 }
 /* web-only:start */
 /* ストアへのリンク（Web 版だけ。アプリのビルドでは取り除く） */
@@ -560,3 +565,25 @@ button.big:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; 
   .coarse #title .legal { bottom: calc(8px + var(--banner-h)); }
   .coarse.in-menu #mute { bottom: calc(6px + var(--banner-h)); }
 }
+
+/* ゲームの書体に字がない言語（繁体字・韓国語・タイ語・アラビア語）は、端末の太字の書体にする */
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) { --f-display: sans-serif; }
+html[lang="zh-TW"] { --f-display: "PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif; --f-dot: var(--f-display); --f-body: var(--f-display); }
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) h1,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .tagline,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .rules b,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) button.big,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .board h2,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .stats h2,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .result-head,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .rank,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) #rotate h2,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .cont-count,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .tile b,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .howto-head h2,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .step h3,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .pill,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .ranks li span:first-child,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) #touch button,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .stage-list li::before,
+html:is([lang="zh-TW"], [lang="ko"], [lang="th"], [lang="ar"]) .stage-list b { font-weight: 900; }

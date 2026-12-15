@@ -39,6 +39,8 @@ function hazards() {
 }
 
 const cv = document.getElementById('game');
+// アラビア語（右から左）のときも、ゲーム画面の文字の並べ方は変えない
+cv.dir = 'ltr';
 let ctx = cv.getContext('2d');   // 遊び方ページの挿絵を描くときだけ一時的に差し替える
 const DPR = Math.min(2, window.devicePixelRatio || 1);
 cv.width = W * DPR; cv.height = H * DPR;
@@ -773,8 +775,12 @@ labelShareNative();
 
 // ---------- 言語 ----------
 I18N.apply();
-document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => I18N.setLang(b.dataset.lang)));
+const langSel = document.getElementById('langSel');
+I18N.langs.forEach(([code, name]) => langSel.add(new Option(name, code)));
+langSel.value = I18N.lang;
+langSel.addEventListener('change', () => I18N.setLang(langSel.value));
 I18N.onChange(() => {
+  setFonts();
   syncMute();
   labelShareNative();
   renderBest();
@@ -1163,8 +1169,18 @@ const C = {
   frame: '#7a4f2c', frameHi: '#9a6a3f', glass: 'rgba(170,220,235,0.55)', room: '#2c3241', sky: '#87b9d6',
   floorA: '#9b6b40', floorB: '#8e6039', seam: '#6f4a2a', door: '#86603b', nearWall: '#d6ccb0'
 };
-const FONT_DOT = '"DotGothic16", "MS Gothic", monospace';
-const FONT_DISP = '"Dela Gothic One", "Hiragino Kaku Gothic StdN", sans-serif';
+// 文字の書体。ゲームの書体に字がない言語（繁体字・韓国語・タイ語・アラビア語）は、端末の太字の書体で描く
+// （繁体字は日本語の書体に一部の字だけあり、書体が混ざって見えるため、数字も含めて端末の書体にする）
+let FONT_DOT, FONT_DISP, DISP_W;
+function setFonts() {
+  const l = I18N.lang;
+  const sys = l === 'zh-TW' ? '"PingFang TC", "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif' : 'sans-serif';
+  const own = l === 'zh-TW' || l === 'ko' || l === 'th' || l === 'ar';
+  FONT_DOT = l === 'zh-TW' ? sys : '"DotGothic16", "MS Gothic", monospace';
+  FONT_DISP = own ? sys : '"Dela Gothic One", "Hiragino Kaku Gothic StdN", sans-serif';
+  DISP_W = own ? '900 ' : '';
+}
+setFonts();
 
 function render() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1258,7 +1274,7 @@ function drawFarWall() {
     ctx.fillStyle = '#fbfaf3'; ctx.fillRect(X + 86, 44, 30, 92);
     ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.fillRect(X + 86, 134, 30, 2);
     ctx.fillStyle = d.poster === '信は力なり' ? '#b3202a' : '#1a1a1a';
-    ctx.font = `13px ${FONT_DISP}`;
+    ctx.font = `${DISP_W}13px ${FONT_DISP}`;
     const chars = [...d.poster];
     const step = Math.min(15, 84 / chars.length);
     chars.forEach((c, i) => ctx.fillText(c, X + 101, 52 + i * step + step / 2 - 4));
@@ -1378,7 +1394,7 @@ function drawFinish() {
   }
   // 吊り下げ幕
   ctx.fillStyle = '#b3202a'; ctx.fillRect(X - 60, 26, 148, 40);
-  ctx.fillStyle = '#fff'; ctx.font = `24px ${FONT_DISP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff'; ctx.font = `${DISP_W}24px ${FONT_DISP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(t('sign.goal'), X + 14, 47);
   // 廊下の突き当たり
   const E = course + 420 - camX;
@@ -1565,7 +1581,7 @@ function drawBike(b) {
   ctx.beginPath(); ctx.moveTo(-34, -58); ctx.lineTo(-44, -118); ctx.stroke();
   ctx.fillStyle = look.flag;
   ctx.beginPath(); ctx.moveTo(-44, -118); ctx.lineTo(-82, -116 + flap); ctx.lineTo(-80, -94 + flap); ctx.lineTo(-42, -98); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#f2c14e'; ctx.font = `9px ${FONT_DISP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#f2c14e'; ctx.font = `${DISP_W}9px ${FONT_DISP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(look.mark, -62, -106 + flap / 2);
   // 竹槍マフラー
   ctx.strokeStyle = '#c9ccd2'; ctx.lineWidth = 4; ctx.lineCap = 'butt';
@@ -1654,7 +1670,7 @@ function wheel(x, y, rot) {
 function drawBubble(e) {
   const s = depthScale(e.y);
   const X = e.x - camX, Y = e.y - (e.type === 'b' ? 124 : e.type === 'r' ? 130 : e.type === 't' ? 92 : 80) * s;
-  ctx.font = `14px ${FONT_DISP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = `${DISP_W}14px ${FONT_DISP}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const w = ctx.measureText(e.bubble.text).width + 14;
   ctx.fillStyle = '#fff'; ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.roundRect ? ctx.roundRect(X - w / 2, Y - 13, w, 24, 8) : ctx.rect(X - w / 2, Y - 13, w, 24); ctx.fill(); ctx.stroke();
@@ -1684,7 +1700,7 @@ function drawPops() {
   for (const p of pops) {
     if (!p.text) continue;
     ctx.globalAlpha = Math.min(1, p.life / p.max * 2);
-    ctx.font = `${p.size}px ${FONT_DISP}`;
+    ctx.font = `${DISP_W}${p.size}px ${FONT_DISP}`;
     ctx.lineWidth = 4; ctx.strokeStyle = '#111';
     ctx.strokeText(p.text, p.x - camX, p.y);
     ctx.fillStyle = p.color; ctx.fillText(p.text, p.x - camX, p.y);
@@ -1742,7 +1758,7 @@ function drawHUD() {
   if (combo >= 2 && runT - lastBreak < 1.2 && state === 'play') {
     const a = clamp((1.2 - (runT - lastBreak)) * 2, 0, 1);
     ctx.globalAlpha = a;
-    ctx.textAlign = 'center'; ctx.font = `34px ${FONT_DISP}`; ctx.lineWidth = 6; ctx.strokeStyle = '#111';
+    ctx.textAlign = 'center'; ctx.font = `${DISP_W}34px ${FONT_DISP}`; ctx.lineWidth = 6; ctx.strokeStyle = '#111';
     const ct = t('hud.combo', { n: combo });
     ctx.strokeText(ct, W / 2, 100); ctx.fillStyle = '#f2c14e'; ctx.fillText(ct, W / 2, 100);
     ctx.globalAlpha = 1;
@@ -1756,7 +1772,7 @@ function drawCountdown() {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.font = `17px ${FONT_DOT}`; ctx.fillStyle = '#f2c14e';
   ctx.fillText(`${t('lap', { n: lap })}　${t('stageNo', { n: stageIdx + 1 })}`, W / 2, 98);
-  ctx.font = `36px ${FONT_DISP}`; ctx.lineWidth = 6; ctx.strokeStyle = '#111'; ctx.fillStyle = '#f1eadb';
+  ctx.font = `${DISP_W}36px ${FONT_DISP}`; ctx.lineWidth = 6; ctx.strokeStyle = '#111'; ctx.fillStyle = '#f1eadb';
   const name = t('stage.' + stage.id);
   ctx.strokeText(name, W / 2, 136); ctx.fillText(name, W / 2, 136);
   ctx.font = `17px ${FONT_DOT}`; ctx.fillStyle = '#9fd3e3';
@@ -1776,7 +1792,7 @@ function bigText(t, fill, edge, a) {
   ctx.save();
   ctx.globalAlpha = a;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = `${Math.round(96 + (1 - a) * 60)}px ${FONT_DISP}`;
+  ctx.font = `${DISP_W}${Math.round(96 + (1 - a) * 60)}px ${FONT_DISP}`;
   ctx.lineWidth = 10; ctx.strokeStyle = '#000'; ctx.strokeText(t, W / 2 + 6, H / 2 + 6);
   ctx.fillStyle = edge; ctx.fillText(t, W / 2 + 5, H / 2 + 5);
   ctx.fillStyle = fill; ctx.fillText(t, W / 2, H / 2);
@@ -1800,6 +1816,7 @@ startDemo();
 requestAnimationFrame(frame);
 // テスト用の小さな窓口
 // web-only:start（テストと画像撮影用。アプリのビルドでは取り除く）
-window.__roka = { get state() { return state; }, get glass() { return glass; }, get bike() { return bike; }, get ents() { return ents; }, get course() { return course; }, get lap() { return lap; }, get stageIdx() { return stageIdx; }, set noHud(v) { noHud = v; }, keys };
+window.__roka = { get state() { return state; }, get glass() { return glass; }, get bike() { return bike; }, get ents() { return ents; }, get course() { return course; }, get lap() { return lap; }, get stageIdx() { return stageIdx; }, set noHud(v) { noHud = v; }, keys,
+  goto(l, i) { initAudio(); lap = l; stageIdx = i; runScore = 0; runTime = 0; runGlass = 0; runFled = 0; maxCombo = 0; teacherHits = 0; continued = false; startStage(); } };
 // web-only:end
 })();

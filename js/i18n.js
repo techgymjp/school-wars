@@ -1,4 +1,5 @@
-// 表示言語（日本語 / 英語）。端末の言語が日本語なら日本語、それ以外は英語。タイトル画面で切り替えも可能
+// 表示言語（15 言語）。端末の言語に合わせ、対応していない言語なら英語。タイトル画面で切り替えも可能
+// 日本語・英語はこのファイル、ほかの 13 言語は js/i18n-more.js（先に読み込む）
 const I18N = (() => {
   const dict = {
     ja: {
@@ -217,32 +218,55 @@ const I18N = (() => {
     },
   };
 
+  Object.assign(dict, window.I18N_MORE || {});
+  // 言語の選択肢（その言語での名前）
+  const LANGS = [
+    ['ja', '日本語'], ['en', 'English'], ['es', 'Español'], ['pt-BR', 'Português'], ['de', 'Deutsch'],
+    ['fr', 'Français'], ['it', 'Italiano'], ['ko', '한국어'], ['zh-TW', '繁體中文'], ['id', 'Bahasa Indonesia'],
+    ['ru', 'Русский'], ['vi', 'Tiếng Việt'], ['tr', 'Türkçe'], ['th', 'ไทย'], ['ar', 'العربية'],
+  ].filter(([c]) => dict[c]);
+  const RTL = { ar: true };
+  // 端末の言語（例：pt-PT・zh-CN・in）を、対応している言語のどれかに寄せる。なければ英語
+  function pick(tag) {
+    const t = String(tag || '').toLowerCase().replace('_', '-');
+    const base = t.split('-')[0];
+    if (base === 'zh') return 'zh-TW';
+    if (base === 'pt') return 'pt-BR';
+    if (base === 'in') return 'id';
+    const hit = LANGS.find(([c]) => c.toLowerCase() === base);
+    return hit ? hit[0] : null;
+  }
+
   const STORE_KEY = 'rokabakuso.lang';
   let saved = null;
   try { saved = localStorage.getItem(STORE_KEY); } catch (e) { /* 保存不可 */ }
-  const deviceLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'ja';
-  let lang = dict[saved] ? saved : (/^ja\b/i.test(deviceLang) ? 'ja' : 'en');
+  const deviceLangs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+  let lang = dict[saved] ? saved : (deviceLangs.map(pick).find(Boolean) || 'en');
   const listeners = [];
 
   // t('res.goalNote', { t: '32.15' }) → '廊下 140m を 32.15 秒で駆け抜けた。'
   function t(key, vars) {
     let s = dict[lang][key];
+    if (s === undefined) s = dict.en[key];
     if (s === undefined) s = dict.ja[key];
     if (s === undefined) return key;
-    return vars ? s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m)) : s;
+    if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
+    // 右から左の言語は、ゲーム画面（左から右）に描いても語順が崩れないよう、右から左のひとかたまりにしておく
+    return RTL[lang] && !key.startsWith('url.') ? '\u202B' + s + '\u202C' : s;
   }
   // 「|」で区切った候補の一覧
-  function list(key) { return t(key).split('|'); }
+  function list(key) { return t(key).replace(/^\u202B|\u202C$/g, '').split('|').map(x => (RTL[lang] ? '\u202B' + x + '\u202C' : x)); }
 
   // data-i18n（文字）/ data-i18n-html（タグを含む）/ data-i18n-href（リンク先）/ data-i18n-aria（読み上げ名）の付いた要素を書き換える
   function apply() {
     document.documentElement.lang = lang;
+    document.documentElement.dir = RTL[lang] ? 'rtl' : 'ltr';
     document.title = t('doc.title');
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
     document.querySelectorAll('[data-i18n-href]').forEach(el => { el.href = t(el.dataset.i18nHref); });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
-    document.querySelectorAll('[data-lang]').forEach(el => el.setAttribute('aria-pressed', String(el.dataset.lang === lang)));
+    document.querySelectorAll('select[data-lang-select]').forEach(el => { el.value = lang; });
   }
 
   function setLang(l) {
@@ -254,7 +278,7 @@ const I18N = (() => {
   }
 
   return {
-    t, list, apply, setLang,
+    t, list, apply, setLang, langs: LANGS,
     get lang() { return lang; },
     onChange(f) { listeners.push(f); },
   };

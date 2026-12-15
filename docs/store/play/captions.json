@@ -1,0 +1,120 @@
+{
+  "ja": {
+    "cap.1": "1階から屋上まで駆け抜けろ",
+    "cap.2": "族車で校舎の廊下を爆走！",
+    "cap.3": "生徒は絶対に轢くな",
+    "cap.4": "コラーッ！先生が追ってくる"
+  },
+  "en": {
+    "cap.1": "Race from the 1st floor to the rooftop",
+    "cap.2": "Ride a gang bike and smash every window",
+    "cap.3": "Honk to clear the way, never hit a student",
+    "cap.4": "Knock back rival gangs and outrun the teachers",
+    "cap.5": "Lap 3 brings blackouts and a boss teacher",
+    "cap.6": "5 stages, 3 laps, from 1984 Japan"
+  },
+  "es": {
+    "cap.1": "Corre del piso 1 hasta la azotea",
+    "cap.2": "Monta una moto de pandilla y rompe cada ventana",
+    "cap.3": "Toca la bocina y nunca atropelles a un alumno",
+    "cap.4": "Repele pandillas rivales y deja atrás a los profes",
+    "cap.5": "En la vuelta 3 llegan apagones y un profe jefe",
+    "cap.6": "5 etapas y 3 vueltas en el Japón de 1984"
+  },
+  "pt-BR": {
+    "cap.1": "Corra do 1º andar até o terraço",
+    "cap.2": "Pilote uma moto de gangue e quebre as janelas",
+    "cap.3": "Buzine para abrir caminho e não atropele alunos",
+    "cap.4": "Rebata gangues rivais e fuja dos professores",
+    "cap.5": "Na volta 3 vêm apagões e um professor chefão",
+    "cap.6": "5 fases e 3 voltas no Japão de 1984"
+  },
+  "de": {
+    "cap.1": "Rase vom Erdgeschoss bis aufs Dach",
+    "cap.2": "Steig aufs Gang-Bike und zerschlag jedes Fenster",
+    "cap.3": "Hup dir den Weg frei, ramm keine Schüler",
+    "cap.4": "Schlag Rivalen-Gangs zurück, häng Lehrer ab",
+    "cap.5": "Runde 3: Stromausfall und ein Boss-Lehrer",
+    "cap.6": "5 Etappen, 3 Runden, Japan 1984"
+  },
+  "fr": {
+    "cap.1": "Fonce du rez-de-chaussée jusqu'au toit",
+    "cap.2": "Sur ta moto de gang, casse toutes les vitres",
+    "cap.3": "Klaxonne pour passer, sans toucher un élève",
+    "cap.4": "Repousse les gangs rivaux, sème les profs",
+    "cap.5": "Au tour 3 : pannes de courant et prof boss",
+    "cap.6": "5 niveaux, 3 tours, au Japon en 1984"
+  },
+  "it": {
+    "cap.1": "Corri dal piano terra fino al tetto",
+    "cap.2": "Su una moto da teppista, spacca ogni vetro",
+    "cap.3": "Suona il clacson e non investire gli studenti",
+    "cap.4": "Respingi bande rivali e semina i prof",
+    "cap.5": "Al giro 3 arrivano blackout e un prof boss",
+    "cap.6": "5 fasi e 3 giri nel Giappone del 1984"
+  },
+  "ko": {
+    "cap.1": "1층부터 옥상까지 질주하라",
+    "cap.2": "폭주 바이크로 유리창을 전부 박살 내라",
+    "cap.3": "경적으로 길을 트고, 학생은 절대 치지 마라",
+    "cap.4": "라이벌 폭주족을 튕겨 내고 선생님을 따돌려라",
+    "cap.5": "3바퀴째엔 정전과 보스 교사가 등장",
+    "cap.6": "5스테이지 3바퀴, 1984년 일본 고교"
+  },
+  "zh-TW": {
+    "cap.1": "從1樓一路衝上頂樓",
+    "cap.2": "騎暴走機車砸爛每一扇窗",
+    "cap.3": "按喇叭開路，絕不撞學生",
+    "cap.4": "打退外校暴走族，甩開老師",
+    "cap.5": "第3圈有停電和魔王老師",
+    "cap.6": "5關3圈，重返1984年日本"
+  },
+  "id": {
+    "cap.1": "Ngebut dari lantai 1 sampai ke atap",
+    "cap.2": "Naik motor geng dan pecahkan semua jendela",
+    "cap.3": "Klakson buka jalan, jangan tabrak siswa",
+    "cap.4": "Hantam geng rival dan kabur dari para guru",
+    "cap.5": "Putaran 3: listrik padam dan guru bos",
+    "cap.6": "5 stage, 3 putaran, Jepang tahun 1984"
+  },
+  "ru": {
+    "cap.1": "Мчи с 1-го этажа до самой крыши",
+    "cap.2": "Гоняй на байке и бей все окна",
+    "cap.3": "Сигналь, расчищай путь, не сбивай учеников",
+    "cap.4": "Отбивай банды и уходи от учителей",
+    "cap.5": "На 3-м круге — темнота и босс-учитель",
+    "cap.6": "5 этапов, 3 круга, Япония 1984 года"
+  },
+  "vi": {
+    "cap.1": "Lao từ tầng 1 lên tận sân thượng",
+    "cap.2": "Cưỡi xe băng đảng, đập vỡ mọi ô kính",
+    "cap.3": "Bóp còi dọn đường, đừng tông học sinh",
+    "cap.4": "Đánh bật băng đối thủ, cắt đuôi thầy cô",
+    "cap.5": "Vòng 3 có mất điện và thầy trùm",
+    "cap.6": "5 màn, 3 vòng, Nhật Bản năm 1984"
+  },
+  "tr": {
+    "cap.1": "1. kattan çatıya kadar gaz ver",
+    "cap.2": "Çete motoruna bin, tüm camları kır",
+    "cap.3": "Korna çal, yolu aç, öğrenciye çarpma",
+    "cap.4": "Rakip çeteleri püskürt, öğretmenleri geç",
+    "cap.5": "3. turda karanlık ve patron öğretmen var",
+    "cap.6": "5 bölüm, 3 tur, 1984 Japonyası'ndan"
+  },
+  "th": {
+    "cap.1": "ซิ่งจากชั้น 1 ขึ้นไปถึงดาดฟ้า",
+    "cap.2": "ขี่มอเตอร์ไซค์แก๊ง ฟาดกระจกทุกบาน",
+    "cap.3": "บีบแตรเปิดทาง แต่ห้ามชนนักเรียน",
+    "cap.4": "ฟาดแก๊งคู่อริ และหนีครูให้พ้น",
+    "cap.5": "รอบ 3 มีไฟดับและครูบอสรออยู่",
+    "cap.6": "5 ด่าน 3 รอบ ญี่ปุ่นยุค 1984"
+  },
+  "ar": {
+    "cap.1": "تسابق من الطابق الأول حتى السطح",
+    "cap.2": "اركب دراجة العصابة وحطّم كل نافذة",
+    "cap.3": "أطلق البوق لتفسح الطريق ولا تصدم الطلاب",
+    "cap.4": "صُدّ العصابات المنافسة وتفوّق على المعلمين",
+    "cap.5": "الجولة 3 تجلب انقطاع الكهرباء ومعلمًا زعيمًا",
+    "cap.6": "5 مراحل و3 جولات في اليابان عام 1984"
+  }
+}
