@@ -94,7 +94,7 @@ const I18N = (() => {
       'share.label': '結果をシェア', 'share.x': '𝕏 でポスト', 'share.line': 'LINE で送る',
       'share.copy': '結果をコピー', 'share.copied': 'コピーしました', 'share.copyFail': 'コピーできませんでした',
       'share.more': 'その他', 'share.native': 'シェア', 'share.dialog': '結果をシェア',
-      'share.title': '廊下爆走伝', 'share.tag': '#廊下爆走伝',
+      'share.title': '廊下爆走伝', 'share.tag': '#廊下爆走伝 #techgym',
       'share.goal': '【廊下爆走伝】3周・全15面を制覇！合計{score}点で称号「{rank}」',
       'share.out': '【廊下爆走伝】{reach}で生徒を轢いてアウト……合計{score}点で称号「{rank}」',
       'hud.time': 'タイム', 'hud.glass': 'ガラス', 'hud.score': '得点',
@@ -201,7 +201,7 @@ const I18N = (() => {
       'share.label': 'Share your result', 'share.x': 'Post on 𝕏', 'share.line': 'Send on LINE',
       'share.copy': 'Copy result', 'share.copied': 'Copied', 'share.copyFail': "Couldn't copy",
       'share.more': 'More', 'share.native': 'Share', 'share.dialog': 'Share your result',
-      'share.title': 'Hallway Rampage', 'share.tag': '#廊下爆走伝',
+      'share.title': 'Hallway Rampage', 'share.tag': '#廊下爆走伝 #techgym',
       'share.goal': '[Hallway Rampage] Cleared all 15 stages over 3 laps! {score} pts. Rank: {rank}',
       'share.out': '[Hallway Rampage] Hit a student at {reach}… {score} pts. Rank: {rank}',
       'hud.time': 'TIME', 'hud.glass': 'GLASS', 'hud.score': 'SCORE',
@@ -252,7 +252,7 @@ const I18N = (() => {
     if (s === undefined) return key;
     if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => (vars[k] !== undefined ? vars[k] : m));
     // 右から左の言語は、ゲーム画面（左から右）に描いても語順が崩れないよう、右から左のひとかたまりにしておく
-    return RTL[lang] && !key.startsWith('url.') ? '\u202B' + s + '\u202C' : s;
+    return RTL[lang] && !key.startsWith('url.') && key !== 'share.tag' ? '\u202B' + s + '\u202C' : s;
   }
   // 「|」で区切った候補の一覧
   function list(key) { return t(key).replace(/^\u202B|\u202C$/g, '').split('|').map(x => (RTL[lang] ? '\u202B' + x + '\u202C' : x)); }

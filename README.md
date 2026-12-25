@@ -48,10 +48,10 @@ Google Play のストア画像（15 言語のスクリーンショットとフ�
 
 結果画面から X（旧Twitter）へのポスト、LINE で送る、結果のコピーができます（スマホでは「その他」から端末の共有メニューも使えます）。
 
-シェア文に付くURLは `index.html` の `<head>` にある次の行で決まります（現在は紹介記事のページ）。変えたいときはここを書き換えてください。
+シェア文に付くURLは `index.html` の `<head>` にある次の行で決まります（現在は Web 版のゲームのページ）。シェア文には、全言語で `#廊下爆走伝 #techgym` のハッシュタグが付きます（`share.tag`）。変えたいときはここを書き換えてください。
 
 ```html
-<meta name="share-url" content="https://techgym.jp/column/claude-code-game-school-wars/">
+<meta name="share-url" content="https://techgymjp.github.io/school-wars/">
 ```
 
 ## Web 版だけの部分
@@ -61,12 +61,16 @@ Google Play へのリンク、テスト用の窓口（`window.__roka`）、ド�
 
 - 目印：HTML は `<!-- web-only -->` 〜 `<!-- /web-only -->`、JS は `// web-only:start` 〜 `// web-only:end`、CSS は `/* web-only:start */` 〜 `/* web-only:end */`
 - `scripts/build-web.js` が `APP_BUILD=1` のときに目印の範囲を取り除き、`play.google.com` などが残っていたらビルドを止めます
-- `android:sync` / `ios:sync` / `ios:release` と GitHub Actions は `build:app`、Web 版の公開（Vercel）は `npm run build` を使います
+- `android:sync` / `ios:sync` / `ios:release` と GitHub Actions は `build:app`、Web 版の公開（GitHub Pages）は `npm run build` を使います
 - 端末・日付・地域などで機能を出し分けるコードは、アプリには入れないでください
 
-## Web 版の公開（Vercel）
+## Web 版の公開（GitHub Pages）
 
-`vercel.json` で、Vercel が `npm run build` を実行して `www/` を公開するよう設定しています（Android アプリに同梱するのと同じファイルです）。
+Web 版は GitHub Pages で公開しています：https://techgymjp.github.io/school-wars/
+
+`.github/workflows/pages.yml` が、既定ブランチに push されるたびに `npm run build` を実行し、`www/` を GitHub Pages に公開します（Android アプリに同梱するのと同じファイルに、Web 版だけの部分を加えたもの）。リポジトリの Settings → Pages の Source は「GitHub Actions」にします。
+
+以前は Vercel で公開していました。Google Play・AdMob に登録済みの URL が Vercel を指している場合に備えて、Vercel のプロジェクトと `vercel.json` は残しています。
 
 ## Android 版（Google Play 配布用）
 

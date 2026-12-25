@@ -1,0 +1,55 @@
+name: Web (GitHub Pages)
+
+# Web 版を GitHub Pages に公開する：https://techgymjp.github.io/school-wars/
+# 既定ブランチに push されるたびに `npm run build`（Web 版。アプリ用の build:app ではない）で www/ を作って公開する
+on:
+  push:
+    branches:
+      - claude/compassionate-fermi-asr75b
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 公開は 1 つずつ。途中の公開は止めない
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build the web version
+        run: |
+          npm ci
+          npm run build
+
+      # Pages がまだ有効でなければ、Source を「GitHub Actions」にして有効にする
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: www
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
