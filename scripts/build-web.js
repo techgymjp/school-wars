@@ -1,5 +1,5 @@
 // アプリ（Android / iOS）に同梱する Web ファイル、または Web 版として公開するファイルを www/ にまとめる
-//   npm run build      … Web 版（Vercel で公開する）
+//   npm run build      … Web 版（GitHub Pages で公開する）
 //   npm run build:app  … アプリ用（APP_BUILD=1）。Web 版だけの部分を取り除く
 const fs = require('fs');
 const path = require('path');
@@ -12,6 +12,8 @@ for (const item of ['index.html', 'css', 'js']) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }
+// シェア用の画像（OGP）は Web 版だけに入れる
+if (!app) fs.copyFileSync(path.join(root, 'ogp.jpg'), path.join(out, 'ogp.jpg'));
 
 // アプリ用のビルドでは、Web 版だけの部分（他のストアへのリンク、テスト用の窓口、ドラマ名の入った一文など）を取り除く。
 // アプリの中で「隠す」のではなく、最初から入れない（App Store の審査で隠し機能と見なされないように）。
